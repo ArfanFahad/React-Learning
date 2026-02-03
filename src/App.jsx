@@ -1,10 +1,10 @@
 import "./App.css";
-import Context from "./components/Context";
+import Multer from "./components/Multer";
 
 function App() {
   return (
     <>
-      <Context />
+      <Multer />
     </>
   );
 }

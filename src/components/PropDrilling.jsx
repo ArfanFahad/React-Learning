@@ -6,12 +6,21 @@ export default function PropDrilling() {
   const user = {
     name: "Fahad",
     age: 25,
+    dob: "1997-23-22",
+  };
+
+  const anotherUser = {
+    name: "Habib",
+    age: 40,
   };
 
   return (
     <div>
-      <p>This Data is from Prop Drilling</p>
-      <Parent user={user} />
+      <div className="border-2 py-2 px-4 inline-block">
+        <p>This Data is from Prop Drilling</p>
+        {/* <Parent user={user} /> */}
+        <AnotherUser data={anotherUser} />
+      </div>
       <br />
       <br />
       <MyContext.Provider value={user}>
@@ -31,6 +40,7 @@ const Something = () => {
       <p>This is from Context</p>
       <p>Name: {data.name}</p>
       <p>Age: {data.age}</p>
+      <p>Dob: {data.dob}</p>
     </div>
   );
 };
@@ -46,8 +56,39 @@ const PersonalData = () => {
   );
 };
 
+const AnotherUser = ({ data }) => {
+  const { name, age } = data;
+  return (
+    <>
+      <ul>
+        <li>Name: {name}</li>
+        <li>Age: {age}</li>
+      </ul>
+      <AnotherParent yourData={data} />
+    </>
+  );
+};
+
+const AnotherParent = ({ yourData }) => {
+  const { name, age } = yourData;
+  return (
+    <>
+      <br></br>
+      <h1>This is another parent, for props drilling</h1>
+      <ul>
+        <li>Name: {name}</li>
+        <li>Age: {age}</li>
+      </ul>
+    </>
+  );
+};
+
 const Parent = ({ user }) => {
-  return <Child user={user} />;
+  return (
+    <>
+      <Child user={user} />
+    </>
+  );
 };
 
 const Child = ({ user }) => {

@@ -1,6 +1,7 @@
 import { useReducer } from "react";
 
 const initialState = 0;
+
 const reducer = (state, action) => {
   if (action.type === "increment") {
     return state + 1;
